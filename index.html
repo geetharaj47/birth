@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday, Yajjuuu! 🎉🍦</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Pacifico&family=Inter:wght@400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blue-1:#e6f2ff;
+    --blue-2:#cce4ff;
+    --blue-3:#a6d1ff;
+    --blue-4:#71b8ff;
+    --blue-5:#3a9dff;
+    --ink:#0b2b4c;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(11,43,76,.15);
+    --radius:18px;
+  }
+
+  * { box-sizing: border-box; }
+  html,body { height: 100%; }
+  body{
+    margin:0; color:var(--ink);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, var(--blue-2), transparent 70%),
+      radial-gradient(900px 400px at 90% -20%, var(--blue-3), transparent 60%),
+      linear-gradient(180deg, var(--blue-1), #cfe9ff 50%, #bfe0ff 100%);
+    overflow-x:hidden;
+  }
+
+  /* Floating background bits (clouds & feathers) */
+  .bg-feather, .bg-cloud {
+    position: fixed; z-index: 0; opacity:.35; pointer-events:none; user-select:none;
+    filter: drop-shadow(0 8px 12px rgba(11,43,76,.15));
+    animation: floatUp linear infinite;
+  }
+  .bg-cloud { font-size:42px; }
+  .bg-feather { font-size:28px; }
+  @keyframes floatUp {
+    from { transform: translateY(105vh) rotate(0deg); }
+    to   { transform: translateY(-15vh) rotate(30deg); }
+  }
+
+  /* Header */
+  .header{
+    position: sticky; top:0; z-index:10; backdrop-filter: blur(8px);
+    background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.25));
+    border-bottom:1px solid rgba(58,157,255,.15);
+  }
+  .header-inner{
+    max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:14px;
+  }
+  .avatar{
+    width:64px; height:64px; border-radius:16px; object-fit:cover;
+    border:3px solid #fff; box-shadow: var(--shadow);
+    transform: rotate(-2deg);
+  }
+  .title-block{ display:flex; flex-direction:column; }
+  .title{
+    margin:0; font-family:"Baloo 2", system-ui; font-size:clamp(20px, 4vw, 34px); line-height:1.1; letter-spacing:.3px;
+  }
+  .subtitle{
+    margin:2px 0 0; font-size:clamp(12px, 2.5vw, 14px); opacity:.85; display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px;
+    background:rgba(58,157,255,.12); border:1px solid rgba(58,157,255,.22); font-weight:600;
+  }
+  .pill svg{ width:16px; height:16px; }
+
+  /* Music control */
+  .music{
+    margin-left:auto; display:flex; align-items:center; gap:8px;
+    background:#fff; padding:6px 10px; border-radius:999px; border:1px solid rgba(58,157,255,.22);
+    box-shadow: 0 6px 18px rgba(11,43,76,.08);
+  }
+  .music button{
+    appearance:none; border:none; background:var(--blue-5); color:#fff; border-radius:999px; padding:6px 10px;
+    font-weight:800; cursor:pointer; box-shadow: 0 10px 22px rgba(58,157,255,.35);
+  }
+  .music small{ opacity:.8; }
+
+  /* Layout */
+  .container{
+    position: relative;
+    z-index: 1;
+    max-width:1100px; margin:18px auto; padding:0 16px 56px; display:grid; grid-template-columns: 1fr; gap:18px;
+  }
+  .panel{
+    background:linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.5));
+    border:1px solid rgba(58,157,255,.18); border-radius:var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  /* Left column (profile) */
+  .polaroid{
+    text-align:center; padding:16px;
+  }
+  .polaroid img{
+    width:140px; height:140px; object-fit:cover; border-radius:22px; border:6px solid #fff;
+    box-shadow: 0 16px 30px rgba(11,43,76,.18);
+    transform: rotate(-2.5deg);
+    transition: transform .25s ease;
+  }
+  .polaroid img:hover{ transform: rotate(0deg) scale(1.02); }
+  .badge{
+    display:inline-block; padding:6px 10px; border-radius:12px; background:rgba(58,157,255,.12);
+    border:1px solid rgba(58,157,255,.22); font-weight:600; margin:4px 6px 0 0;
+  }
+
+  /* Tabs */
+  .tabs{
+    display:flex; flex-wrap:wrap; gap:10px; padding:14px; border-bottom:1px solid rgba(58,157,255,.18);
+  }
+  .tab{
+    appearance:none; border:none; cursor:pointer; padding:10px 14px; border-radius:14px;
+    background:#fff; font-weight:800; font-family:"Baloo 2", system-ui; letter-spacing:.2px;
+    box-shadow: 0 6px 18px rgba(11,43,76,.10); transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .tab:hover{ transform: translateY(-1px); box-shadow: 0 10px 22px rgba(11,43,76,.16); }
+  .tab.active{ background: var(--blue-4); color:#fff; box-shadow: 0 10px 24px rgba(58,157,255,.45); }
+  .tab.letter{ background: linear-gradient(135deg, #fff, #f5fbff); border:2px dashed rgba(58,157,255,.35); }
+  .tab.letter.active{ background: linear-gradient(135deg, #e8f3ff, #d7ecff); color:#0b2b4c; }
+
+  /* Content cards */
+  .content{ padding:18px; display:grid; gap:16px; }
+  .card{
+    background:var(--card); border:1px solid rgba(58,157,255,.16); border-radius:14px; padding:16px;
+    box-shadow: var(--shadow); animation: fadeInUp .35s ease both;
+  }
+  .card h3{ margin:0 0 10px; font-family:"Baloo 2"; font-size:20px; }
+  .list{ margin:0; padding-left:18px; }
+  @keyframes fadeInUp { from {opacity:0; transform: translateY(8px)} to {opacity:1; transform:none} }
+
+  /* Chips that pop emojis */
+  .chip{
+    display:inline-flex; align-items:center; gap:8px; margin:6px 8px 0 0; padding:8px 12px; border-radius:999px;
+    background:#fff; border:1px solid rgba(58,157,255,.25); cursor:pointer; font-weight:700;
+    box-shadow: 0 6px 14px rgba(11,43,76,.08);
+    transition: transform .12s ease;
+  }
+  .chip:active{ transform: scale(.98); }
+
+  /* Letter */
+  .letter-wrap{ display:grid; place-items:center; padding:12px; }
+  .envelope{
+    width:min(760px, 100%); background:#fff; border:1px solid rgba(58,157,255,.25);
+    border-radius:18px; box-shadow: var(--shadow); position:relative; overflow:hidden;
+  }
+  .envelope::before{
+    content:""; position:absolute; inset:-60px -20px auto -20px; height:160px;
+    background: radial-gradient(200px 80px at 20% 50%, #e0f0ff, transparent 60%),
+                radial-gradient(260px 100px at 80% 40%, #d3ebff, transparent 60%),
+                linear-gradient(180deg, #f7fbff, #ecf6ff);
+    border-bottom:1px solid rgba(58,157,255,.2);
+  }
+  .letter-head{
+    position:relative; padding:22px 20px 0; display:flex; justify-content:space-between; align-items:center;
+  }
+  .stamp{
+    width:64px; height:64px; border-radius:8px; background: linear-gradient(135deg, #b6dcff, #86c2ff);
+    border:3px dashed rgba(255,255,255,.9); box-shadow: 0 4px 12px rgba(11,43,76,.18); display:grid; place-items:center;
+    color:#fff; font-weight:800;
+  }
+  .letter-body{
+    padding:24px 20px 10px; font-family:"Great Vibes", cursive; font-size:28px; line-height:1.55; color:#133a63;
+  }
+  .letter-body p{ margin:10px 0; }
+  .letter-sign{ padding:0 20px 22px; text-align:right; font-family:"Pacifico", cursive; font-size:22px; color:#2a5a92; }
+
+  /* Celebration Overlay */
+  .overlay{
+    position:fixed; inset:0; display:grid; place-items:center;
+    background:linear-gradient(180deg, rgba(187,222,255,.88), rgba(160,209,255,.92));
+    z-index:999; animation: fadeIn .35s ease both;
+  }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .overlay-card{
+    width:min(720px, 92%); background:#ffffffee; border-radius:24px; padding:26px 24px; text-align:center;
+    box-shadow: 0 20px 60px rgba(11,43,76,.35); border:1px solid rgba(58,157,255,.25);
+  }
+  .overlay h1{ margin:8px 0 6px; font-family:"Pacifico"; font-size: clamp(30px, 7vw, 56px); color:#0b2b4c; }
+  .overlay p{ margin:0; font-size: clamp(14px, 2.5vw, 18px); }
+  .cta{
+    margin-top:16px; display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:14px;
+    border:none; background:var(--blue-5); color:#fff; font-weight:800; cursor:pointer;
+    box-shadow: 0 10px 22px rgba(58,157,255,.45);
+  }
+  .cta:hover{ transform: translateY(-1px); }
+
+  .confetti, .scoop{
+    position:fixed; pointer-events:none; z-index:1000; user-select:none;
+  }
+
+  /* Footer */
+  .footer{ text-align:center; padding:16px; opacity:.8; font-size:13px; }
+
+  /* Responsive */
+  @media (min-width: 880px){
+    .container{ grid-template-columns: 320px 1fr; align-items: start; }
+    .left-sticky{ position:sticky; top:92px; align-self:start; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Feather + cloud background -->
+  <div id="bg"></div>
+
+  <!-- Sticky header -->
+  <header class="header">
+    <div class="header-inner">
+      <!-- Replace with his photo -->
+      <img class="avatar" src="photo.jpg" alt="Yajat photo" />
+      <div class="title-block">
+        <h1 class="title">Happy Birthday, Yajjuuu! 🍦💙</h1>
+        <div class="subtitle">
+          <span class="pill" title="Janmashtami vibes">
+            <!-- Flute line -->
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18M6 12v-1m4 1v-1m4 1v-1m4 1v-1" stroke="#0b2b4c" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Krishna-mode: ON
+          </span>
+          <span class="pill">All shades of sky blue</span>
+          <span class="pill">Made with 💙 & mischief</span>
+        </div>
+      </div>
+
+      <!-- Music control -->
+      <div class="music" title="Background flute music">
+        <button id="musicToggle">Play</button>
+        <small>soft flute</small>
+        <audio id="bgm" loop crossorigin="anonymous"></audio>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left: Photo & quick fun -->
+    <section class="panel left-sticky" aria-label="Profile">
+      <div class="content">
+        <div class="card polaroid">
+          <img src="photo.jpg" alt="Yajat photo"/>
+          <h3 style="margin:12px 0 6px; font-size:22px; font-family:'Baloo 2'">Yajat Pramodh</h3>
+          <div class="badge">naani</div>
+          <div class="badge">bubbss</div>
+          <div class="badge">momo</div>
+          <div class="badge">“god” (apparently) 🙃</div>
+          <div class="badge">Krishnaaaa 🎶🦚</div>
+        </div>
+
+        <!-- Mini fun switches -->
+        <div class="card">
+          <h1>Hey, Babyy boyyyy</h1>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <label class="chip" id="krishnaSwitch">🪈 Are you Lord Krishna?</label>
+            <label class="chip" id="movieMood">🎬 Movie night?</label>
+            <label class="chip" id="driveNow">🚗 Drive time?</label>
+          </div>
+          <p id="funStatus" style="margin:10px 0 0; opacity:.9;">Tap a chip to set the mood!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Tabs + dynamic content -->
+    <section class="panel" aria-label="Details">
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab active" role="tab" aria-selected="true" data-view="about">About him</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="hobbies">Hobbies</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="favs">Favourite Things</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="food">Favourite Food</button>
+        <button class="tab letter" role="tab" aria-selected="false" data-view="letter">yajju bubbss ✉️</button>
+      </nav>
+
+      <div id="view" class="content" role="region" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    With love, mischief & lots of ice-cream. Happy 20th, sunshine ✨
+  </footer>
+
+  <!-- Celebration overlay -->
+  <div class="overlay" id="overlay" aria-modal="true" role="dialog">
+    <div class="overlay-card">
+      <h1>Happy Birthday, Yajjuuu! 🎉🍦</h1>
+      <p>Krishna-ishtyle wishes because you “are” the Lord 😇 — have the happiest 20th!</p>
+      <button class="cta" id="begin">Open your surprise</button>
+    </div>
+  </div>
+
+<script>
+  // -----------------------------
+  // Music setup (online link)
+  // -----------------------------
+  const MUSIC_URL = "https://www.youtube.com/watch?v=AB-I3vsUk6g&list=RDAB-I3vsUk6g&start_radio=1";
+  const bgm = document.getElementById("bgm");
+  const musicToggle = document.getElementById("musicToggle");
+  bgm.src = MUSIC_URL;
+  bgm.volume = 0.35;
+
+  let isPlaying = false;
+  async function toggleMusic(forcePlay){
+    try{
+      if(forcePlay || !isPlaying){
+        await bgm.play();
+        isPlaying = true; musicToggle.textContent = "Pause";
+      }else{
+        bgm.pause(); isPlaying = false; musicToggle.textContent = "Play";
+      }
+    }catch(e){
+      // Autoplay blocked, show Play button
+      musicToggle.textContent = "Play";
+    }
+  }
+  musicToggle.addEventListener("click", ()=>toggleMusic());
+
+  // -----------------------------
+  // Background feathers & clouds
+  // -----------------------------
+  const bg = document.getElementById("bg");
+  const clouds = ["☁️","⛅️","🌤️"];
+  const feathers = ["🪶","🦚"];
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+  function dropBG(emoji, cls, dur=16){
+    const el = document.createElement("div");
+    el.className = cls;
+    el.textContent = emoji;
+    el.style.left = rand(2, 96) + "vw";
+    el.style.animationDuration = rand(dur*0.8, dur*1.2) + "s";
+    bg.appendChild(el);
+    setTimeout(()=> el.remove(), parseFloat(el.style.animationDuration)*1000);
+  }
+  setInterval(()=> dropBG(clouds[Math.floor(Math.random()*clouds.length)], "bg-cloud", 24), 1800);
+  setInterval(()=> dropBG(feathers[Math.floor(Math.random()*feathers.length)], "bg-feather", 20), 2200);
+
+  // -----------------------------
+  // Data ("database" in JS)
+  // -----------------------------
+  const DATA = {
+    about: {
+      title: "About him",
+      sections: [
+        {
+          heading: "Names",
+          items: [
+            "Name: Yajat Pramodh",
+            "a.k.a: naani, bubbss, momo, god (apparently), krishnaaaaa"
+          ]
+        },
+        {
+          heading: "Day & Age",
+          items: [
+            "not so your budday, but still your day hehehe lol",
+            "(god ki age undadhu — ma odu immortal and cracked 🤭)"
+          ]
+        },
+        {
+          heading: "Home & work",
+          items: [
+            "Lives in: Hyderabad",
+            "Occupation: boring engineering student (he is not boring, he is fun)"
+          ]
+        },
+        {
+          heading: "Extras",
+          items: [
+            "Vibe: sunshine + sparkle",
+            "Known for: movie madness & tech nerdery",
+            "Janmashtami mood: flute time 🎶 & peacock energy 🦚"
+          ]
+        }
+      ]
+    },
+
+    hobbies: {
+      title: "Hobbies",
+      bullets: [
+        "Watching movies (all of them. yes.)",
+        "Loves to go for drives (in bujji Santro & cutu Activa 🚗🛵)",
+        "Loves to explore new places",
+        "Finds peace in temple",
+        "Clicking pics",
+        "Knowing all tech things",
+        "Obsessing over his watch and his Pixel (now iPhone, bob is rich uk) ⌚📱",
+        "Annoying me by saying he’s god (can’t get annoyed—too cute 😌)"
+      ]
+    },
+
+    favs: {
+      title: "Favourite Things",
+      groups: [
+        { heading: "People & vibes", items: [
+          "EVERY SINGLE THING ABOUT MOVIES 🎬",
+          "naani",
+          "his family, cousins, grandparents ❤️"
+        ]},
+        { heading: "Tech", items: [
+          "Cool tech stuff",
+          'His beloved "Pixel" (and now… iPhone) 😅'
+        ]},
+        { heading: "Colour & pets", items: [
+          "Favourite colour: blue 💙",
+          "Favourite pet: cute puppies (dogs)"
+        ]},
+        { heading: "Music", items: [
+          "ghazals",
+          "old songs",
+          "Kun Faya Kun",
+          "currently obsessing over “Nadhiye”",
+          "Favourite song: idk specifically (boy is very versatile 🎶)"
+        ]}
+      ]
+    },
+
+    food: {
+      title: "Favourite Food",
+      bullets: [
+        "Favourite sweet: kaju katli 😍",
+        "Belgium waffles & ice cream (antha thinaledu chinna pillodhu…",
+        "…kaani anni konchem konchem try chesthadu) 🧇🍦"
+      ]
+    },
+
+    letter: {
+      to: "dear bubbsss,",
+      body: `a.k.a krishnaaa i hope you like this, and all this makes you smile, and it makes you tiny bit happy.
+navvu, nuvvu navvitha baguntav, nuvvu navvithey it makes me smile too cause your smile is very pretty and you are toooo.
+hey, bubbsss i dont want you to stress over anything even if you feel messed up, im sure you'll figure it out. ik
+i wish and i know that you'll achieve what ever you want to
+and find all the happiness you deserve in the world.
+you are not burden to anyone, not to me. you can talk to me, disturb me, annoy me, ask silly things be the silly you and do all the bakbak.
+thanks for being with me, and tolerating me. i love that you exist. 
+i wish you nothing but happiness, you cute little human form of sunshine and sparkle.`,
+      sign: "— with love, geetha (paapa also ig hehe lol)💙"
+    }
+  };
+
+  // -----------------------------
+  // Render helpers
+  // -----------------------------
+  const view = document.getElementById("view");
+  const tabButtons = Array.from(document.querySelectorAll(".tab"));
+  function setActive(btn){
+    tabButtons.forEach(b=>{
+      b.classList.toggle("active", b===btn);
+      b.setAttribute("aria-selected", b===btn ? "true" : "false");
+    });
+  }
+
+  function renderAbout(){
+    const { title, sections } = DATA.about;
+    view.innerHTML = `
+      <div class="card"><h3>${title}</h3>
+        ${sections.map(s => `
+          <div style="margin:10px 0 14px">
+            <strong>${s.heading}</strong>
+            <ul class="list">${s.items.map(i=>`<li>${i}</li>`).join("")}</ul>
+          </div>
+        `).join("")}
+        <div style="margin-top:10px">
+          <span class="chip pop" data-pop="🦚">peacock vibes</span>
+          <span class="chip pop" data-pop="🪈">flute solo</span>
+          <span class="chip pop" data-pop="✨">sparkle</span>
+        </div>
+      </div>
+    `;
+    bindPoppers();
+  }
+
+  function renderHobbies(){
+    const { title, bullets } = DATA.hobbies;
+    view.innerHTML = `
+      <div class="card"><h3>${title}</h3>
+        <ul class="list">${bullets.map(i=>`<li>${i}</li>`).join("")}</ul>
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="chip" id="snapPic">📸 Click a cute pic</button>
+          <button class="chip" id="templePeace">🛕 Find temple peace</button>
+          <button class="chip" id="techNerd">🧠 Geek mode</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("snapPic").onclick = ()=> sprinkle("📸");
+    document.getElementById("templePeace").onclick = ()=> sprinkle("🪔");
+    document.getElementById("techNerd").onclick = ()=> sprinkle("💡");
+  }
+
+  function renderFavs(){
+    const { title, groups } = DATA.favs;
+    view.innerHTML = `
+      <div class="card"><h3>${title}</h3>
+        ${groups.map(g=>`
+          <div style="margin:10px 0 14px">
+            <strong>${g.heading}</strong>
+            <ul class="list">${g.items.map(i=>`<li>${i}</li>`).join("")}</ul>
+          </div>
+        `).join("")}
+        <div style="margin-top:10px">
+          <span class="chip pop" data-pop="🎬">movies!!</span>
+          <span class="chip pop" data-pop="📱">Pixel / iPhone</span>
+          <span class="chip pop" data-pop="💙">blue forever</span>
+          <span class="chip pop" data-pop="🐶">puppies</span>
+          <span class="chip pop" data-pop="🎶">ghazals</span>
+        </div>
+      </div>
+    `;
+    bindPoppers();
+  }
+
+  function renderFood(){
+    const { title, bullets } = DATA.food;
+    view.innerHTML = `
+      <div class="card"><h3>${title}</h3>
+        <ul class="list">${bullets.map(i=>`<li>${i}</li>`).join("")}</ul>
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="chip" id="dropIce">🍦 more ice-cream</button>
+          <button class="chip" id="dropWaffle">🧇 waffle rain</button>
+          <button class="chip" id="dropKaju">🍬 kaju sparkle</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("dropIce").onclick = ()=> sprinkle("🍦");
+    document.getElementById("dropWaffle").onclick = ()=> sprinkle("🧇");
+    document.getElementById("dropKaju").onclick = ()=> sprinkle("✨");
+  }
+
+  function renderLetter(){
+    const { to, body, sign } = DATA.letter;
+    view.innerHTML = `
+      <div class="letter-wrap">
+        <div class="envelope">
+          <div class="letter-head">
+            <div style="font-family:'Baloo 2'; font-size:18px; font-weight:800; color:#0b2b4c">
+              ✉️ For: Yajju / bubbss
+            </div>
+            <div class="stamp">💙</div>
+          </div>
+          <div class="letter-body" id="typedLetter">
+            <p style="margin:0 0 10px;">${to}</p>
+            <!-- typed lines will appear here -->
+          </div>
+          <div class="letter-sign">${sign}</div>
+        </div>
+      </div>
+    `;
+    typeLetter(body);
+  }
+
+  const RENDERERS = { about: renderAbout, hobbies: renderHobbies, favs: renderFavs, food: renderFood, letter: renderLetter };
+
+  tabButtons.forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      setActive(btn);
+      const key = btn.dataset.view;
+      sprinkle("✨", 18); // tiny sparkle on tab switch
+      RENDERERS[key]();
+    });
+  });
+
+  // Initial view
+  renderAbout();
+
+  // -----------------------------
+  // Celebration overlay + confetti/scoops
+  // -----------------------------
+  const overlay = document.getElementById("overlay");
+  const begin = document.getElementById("begin");
+
+  function launchScoops(durationMs=2200, count=40){
+    const emojis = ["🍦","🍨","🧇","🍫","🍓","🫐","🧁","🍪"];
+    const start = performance.now();
+    function spawn(){
+      if(performance.now()-start > durationMs) return;
+      const el = document.createElement("div");
+      el.className = "scoop";
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      const size = rand(18,34);
+      el.style.fontSize = size + "px";
+      el.style.left = rand(0, 100) + "vw";
+      el.style.top = "-10px";
+      el.style.transition = `transform ${rand(2.2,3.4)}s linear, opacity .6s ease`;
+      document.body.appendChild(el);
+      requestAnimationFrame(()=> el.style.transform = `translateY(${rand(70, 92)}vh) rotate(${rand(-90, 90)}deg)`);
+      setTimeout(()=> el.style.opacity = "0", rand(1800, 2600));
+      setTimeout(()=> el.remove(), 3200);
+      setTimeout(spawn, durationMs / count);
+    }
+    spawn();
+  }
+
+  function burstConfetti(n=120){
+    for(let i=0;i<n;i++){
+      const c = document.createElement("div");
+      c.className = "confetti";
+      const s = Math.random() < .5 ? 6 : 4;
+      c.style.width = s+"px"; c.style.height=s+"px";
+      c.style.background = `hsl(${Math.floor(rand(190,230))}deg ${Math.floor(rand(60,90))}% ${Math.floor(rand(45,70))}%)`;
+      c.style.left = rand(5,95)+"vw"; c.style.top = rand(10,40)+"vh"; c.style.opacity = .9;
+      document.body.appendChild(c);
+      const dx = rand(-40,40), dy = rand(40,90);
+      c.animate(
+        [{transform:`translate(0,0) rotate(0)`},{transform:`translate(${dx}vw,${dy}vh) rotate(${rand(90,360)}deg)`, opacity:.1}],
+        {duration: rand(1200, 2000), easing:"cubic-bezier(.2,.7,.2,1)", fill:"forwards"}
+      );
+      setTimeout(()=>c.remove(), 2200);
+    }
+  }
+
+  function sprinkle(emoji="✨", count=28){
+    const startX = rand(15,85);
+    for(let i=0; i<count; i++){
+      const el = document.createElement("div");
+      el.className = "confetti";
+      el.textContent = emoji;
+      el.style.left = (startX + rand(-8,8))+"vw";
+      el.style.top = rand(15,60)+"vh";
+      el.style.fontSize = rand(14,24)+"px";
+      el.style.opacity = .95;
+      document.body.appendChild(el);
+      el.animate(
+        [{transform:"translateY(0) scale(1)"}, {transform:`translateY(${rand(24,60)}vh) scale(${rand(.8,1.2)})`, opacity:.05}],
+        {duration: rand(900,1600), easing:"cubic-bezier(.2,.7,.2,1)", fill:"forwards"}
+      );
+      setTimeout(()=> el.remove(), 1700);
+    }
+  }
+
+  begin.addEventListener("click", ()=>{
+    burstConfetti(); launchScoops(); overlay.style.animation = "fadeIn .25s reverse both";
+    setTimeout(()=> overlay.remove(), 260);
+    toggleMusic(true); // start music after user interaction
+  });
+  setTimeout(()=>{ if(document.body.contains(overlay)){ begin.click(); } }, 1800); // auto for convenience
+
+  // -----------------------------
+  // Chips that pop cute emojis
+  // -----------------------------
+  function bindPoppers(){
+    document.querySelectorAll(".pop").forEach(ch=>{
+      ch.addEventListener("click", ()=> sprinkle(ch.dataset.pop || "✨", 26));
+    });
+  }
+
+  // -----------------------------
+  // Mini fun switches on left
+  // -----------------------------
+  const status = document.getElementById("funStatus");
+  document.getElementById("krishnaSwitch").onclick = ()=> { status.textContent = "🪈 Krishna mode enabled. Charm + 100%"; sprinkle("🦚", 22); };
+  document.getElementById("movieMood").onclick = ()=> { status.textContent = "🎬 Movie night loading… popcorn secured!"; sprinkle("🍿", 20); };
+  document.getElementById("driveNow").onclick = ()=> { status.textContent = "🚗 Bujji Santro + cutu Activa — let’s goooo!"; sprinkle("🛵", 20); };
+
+  // -----------------------------
+  // Typewriter letter effect
+  // -----------------------------
+  function typeLetter(text){
+    const container = document.getElementById("typedLetter");
+    const lines = text.split("\n");
+    let li = 0;
+    function typeLine(){
+      if(li >= lines.length) return;
+      const p = document.createElement("p");
+      container.appendChild(p);
+      const line = lines[li++];
+      let i = 0;
+      const iv = setInterval(()=>{
+        p.textContent = (line.slice(0,i++) + "▋");
+        if(i > line.length){ clearInterval(iv); p.textContent = line; setTimeout(typeLine, 200); }
+      }, 18);
+    }
+    typeLine();
+  }
+
+  // -----------------------------
+  // Accessibility: keyboard shortcuts
+  // -----------------------------
+  // 1-5 keys switch tabs
+  window.addEventListener("keydown", (e)=>{
+    if(e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    const idx = parseInt(e.key, 10);
+    if(idx>=1 && idx<=5){
+      const btn = tabButtons[idx-1];
+      btn && btn.click();
+    }
+  });
+</script>
+
+</body>
+</html>
